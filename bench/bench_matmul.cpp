@@ -46,6 +46,8 @@ int main(int argc, char** argv) {
     const std::vector<Kernel> kernels = {
         {"naive", [](const float* A, const float* B, float* C, int n) {
              matmul_naive(A, B, C, n, n, n); }},
+        {"naive_i_k_j", [](const float* A, const float* B, float* C, int n) {
+             matmul_naive_i_k_j(A, B, C, n, n, n); }},
         {"tiled32", [](const float* A, const float* B, float* C, int n) {
              matmul_tiled(A, B, C, n, n, n, 32); }},
         {"tiled64", [](const float* A, const float* B, float* C, int n) {
@@ -54,7 +56,7 @@ int main(int argc, char** argv) {
              matmul_threaded(A, B, C, n, n, n, threads); }},
     };
 
-    std::printf("threads=%d\n%-10s %6s %10s %10s\n", threads, "kernel", "n", "ms", "GFLOP/s");
+    std::printf("threads=%d\n%-12s %6s %10s %10s\n", threads, "kernel", "n", "ms", "GFLOP/s");
     std::mt19937 rng(1);
     std::uniform_real_distribution<float> dist(-1.0f, 1.0f);
     for (int n : sizes) {
@@ -64,7 +66,7 @@ int main(int argc, char** argv) {
         for (const auto& k : kernels) {
             double s = best_seconds(k, A, B, C, n, 3);
             double gflops = 2.0 * n * double(n) * n / s / 1e9;
-            std::printf("%-10s %6d %10.2f %10.2f\n", k.name.c_str(), n, s * 1e3, gflops);
+            std::printf("%-12s %6d %10.2f %10.2f\n", k.name.c_str(), n, s * 1e3, gflops);
         }
     }
     return 0;

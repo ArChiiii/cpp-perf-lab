@@ -69,6 +69,8 @@ int main() {
     const std::vector<Kernel> kernels = {
         {"naive", [](const float* A, const float* B, float* C, int M, int N, int K) {
              matmul_naive(A, B, C, M, N, K); }},
+        {"naive_i_k_j", [](const float* A, const float* B, float* C, int M, int N, int K) {
+             matmul_naive_i_k_j(A, B, C, M, N, K); }},
         {"tiled", [](const float* A, const float* B, float* C, int M, int N, int K) {
              matmul_tiled(A, B, C, M, N, K, 32); }},
         {"threaded", [](const float* A, const float* B, float* C, int M, int N, int K) {
