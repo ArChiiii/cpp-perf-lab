@@ -20,14 +20,27 @@ A float result passes if its error against the double reference is within 2·γ_
 
 ## Results
 
-Machine: [TODO: CPU, cores, L1/L2 sizes] · compiler: [TODO] · flags: `-O3` (CMake Release).
+Machine: Apple M5, 4 performance + 6 efficiency cores, 128 KB L1d and 16 MB L2 (performance cores), 128-byte cache lines · compiler: Apple clang 21.0.0 · flags: `-O3 -std=c++11` (CMake Release).
+
+Single-precision, n × n × n, median of 3 runs in one session (best of 3 repetitions per run).
+Thread sweep is the median of 5 runs.
 
 | Kernel | n | GFLOP/s | Speedup vs naive |
 |---|---|---|---|
-| naive (i-j-k) | 1024 | [TODO] | 1.0× |
-| naive (i-k-j) | 1024 | [TODO] | |
-| tiled, tile = [TODO] | 1024 | [TODO] | |
-| threaded, [TODO] threads | 1024 | [TODO] | |
+| naive (i-j-k) | 1024 | 1.69 | 1.0× |
+| naive (i-k-j) | 1024 | 30.3 | 17.9× |
+| tiled, tile = 32 | 1024 | 15.8 | 9.4× |
+| tiled, tile = 64 | 1024 | 19.2 | 11.3× |
+| tiled, tile = 128 | 1024 | 24.0 | 14.2× |
+| tiled, tile = 256 | 1024 | 26.8 | 15.9× |
+| threaded (i-k-j), 10 threads | 1024 | 123.8 | 73.3× |
+
+Thread scaling (i-k-j per thread, n = 1024):
+
+| Threads | 1 | 2 | 4 | 6 | 8 | 10 |
+|---|---|---|---|---|---|---|
+| GFLOP/s | 30.0 | 56.7 | 87.6 | 116.1 | 122.8 | 124.8 |
+| Speedup vs 1 thread | 1.0× | 1.9× | 2.9× | 3.9× | 4.1× | 4.2× |
 
 ## What I learned
 
