@@ -56,7 +56,17 @@ int main(int argc, char** argv) {
              matmul_tiled(A, B, C, n, n, n, 128); }},
         {"tiled256", [](const float* A, const float* B, float* C, int n) {
              matmul_tiled(A, B, C, n, n, n, 256); }},
-        {"threaded", [threads](const float* A, const float* B, float* C, int n) {
+        {"threaded1", [](const float* A, const float* B, float* C, int n) {
+             matmul_threaded(A, B, C, n, n, n, 1); }},
+        {"threaded2", [](const float* A, const float* B, float* C, int n) {
+             matmul_threaded(A, B, C, n, n, n, 2); }},
+        {"threaded4", [](const float* A, const float* B, float* C, int n) {
+             matmul_threaded(A, B, C, n, n, n, 4); }},
+        {"threaded6", [](const float* A, const float* B, float* C, int n) {
+             matmul_threaded(A, B, C, n, n, n, 6); }},
+        {"threaded8", [](const float* A, const float* B, float* C, int n) {
+             matmul_threaded(A, B, C, n, n, n, 8); }},
+        {"threaded",[threads](const float* A, const float* B, float* C, int n) {
              matmul_threaded(A, B, C, n, n, n, threads); }},
     };
 
