@@ -52,6 +52,10 @@ int main(int argc, char** argv) {
              matmul_tiled(A, B, C, n, n, n, 32); }},
         {"tiled64", [](const float* A, const float* B, float* C, int n) {
              matmul_tiled(A, B, C, n, n, n, 64); }},
+        {"tiled128", [](const float* A, const float* B, float* C, int n) {
+             matmul_tiled(A, B, C, n, n, n, 128); }},
+        {"tiled256", [](const float* A, const float* B, float* C, int n) {
+             matmul_tiled(A, B, C, n, n, n, 256); }},
         {"threaded", [threads](const float* A, const float* B, float* C, int n) {
              matmul_threaded(A, B, C, n, n, n, threads); }},
     };

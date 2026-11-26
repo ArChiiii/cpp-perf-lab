@@ -1,8 +1,22 @@
 #include "matmul.hpp"
+#include <algorithm>
 
 void matmul_tiled(const float* A, const float* B, float* C, int M, int N, int K, int tile) {
-    // TODO(you): loop over blocks of i, j and k, then do the small matmul inside each block.
-    // Remember C must be zeroed first, and edge blocks can be smaller than tile.
-    // Benchmark several tile sizes (16, 32, 64, 128) and relate the best one to the cache sizes.
-    (void)A; (void)B; (void)C; (void)M; (void)N; (void)K; (void)tile;
+    // Blocked i-j-k over tile x tile blocks, i-k-j inside each block.
+    // C is zeroed once up front because each element accumulates across all k blocks.
+    std::fill(C, C + M * N, 0.0f);
+    for (int i = 0; i < M; i += tile) {
+        for (int j = 0; j < N; j += tile) {
+            for (int k = 0; k < K; k += tile) {
+                for (int i2 = i; i2 < std::min(i + tile, M); i2++) {
+                    for (int k2 = k; k2 < std::min(k + tile, K); k2++) {
+                        float a = A[i2 * K + k2];
+                        for (int j2 = j; j2 < std::min(j + tile, N); j2++) {
+                            C[i2 * N + j2] += a * B[k2 * N + j2];
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
