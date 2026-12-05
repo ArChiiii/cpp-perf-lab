@@ -15,6 +15,10 @@ void matmul_naive_i_k_j(const float* A, const float* B, float* C, int M, int N, 
 // Correct for any M, N, K, including sizes that are not a multiple of tile.
 void matmul_tiled(const float* A, const float* B, float* C, int M, int N, int K, int tile);
 
+// Register-blocked: keeps a 4 x 16 block of C in registers for the whole k loop,
+// so each loaded value of A and B is used several times and C is stored once.
+void matmul_regblock(const float* A, const float* B, float* C, int M, int N, int K);
+
 // Splits the rows of C across num_threads std::threads; each thread writes only its own rows.
 void matmul_threaded(const float* A, const float* B, float* C, int M, int N, int K,
                      int num_threads);

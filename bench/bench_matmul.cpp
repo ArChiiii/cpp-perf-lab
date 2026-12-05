@@ -48,7 +48,9 @@ int main(int argc, char** argv) {
              matmul_naive(A, B, C, n, n, n); }},
         {"naive_i_k_j", [](const float* A, const float* B, float* C, int n) {
              matmul_naive_i_k_j(A, B, C, n, n, n); }},
-        {"tiled32", [](const float* A, const float* B, float* C, int n) {
+        {"regblock", [](const float* A, const float* B, float* C, int n) {
+             matmul_regblock(A, B, C, n, n, n); }},
+        {"tiled32",[](const float* A, const float* B, float* C, int n) {
              matmul_tiled(A, B, C, n, n, n, 32); }},
         {"tiled64", [](const float* A, const float* B, float* C, int n) {
              matmul_tiled(A, B, C, n, n, n, 64); }},

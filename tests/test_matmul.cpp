@@ -75,6 +75,8 @@ int main() {
              matmul_tiled(A, B, C, M, N, K, 32); }},
         {"threaded", [](const float* A, const float* B, float* C, int M, int N, int K) {
              matmul_threaded(A, B, C, M, N, K, 4); }},
+        {"regblock", [](const float* A, const float* B, float* C, int M, int N, int K) {
+             matmul_regblock(A, B, C, M, N, K); }},
     };
     // Odd and non-square shapes catch edge-of-tile and indexing bugs that square powers of 2 hide.
     const std::vector<Shape> shapes = {

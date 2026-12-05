@@ -16,6 +16,7 @@ add_library(matmul
   src/matmul_naive.cpp
   src/matmul_tiled.cpp
   src/matmul_threaded.cpp
+  src/matmul_regblock.cpp
 )
 target_include_directories(matmul PUBLIC include)
 target_compile_options(matmul PRIVATE -Wall -Wextra -Wpedantic)
