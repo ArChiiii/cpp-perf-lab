@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 project(cpp_perf_lab CXX)
 
-# The Graphcore JD asks for C++11, so the code is held to it.
+# The code is held to C++11 on purpose: no C++14 or later features.
 set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
