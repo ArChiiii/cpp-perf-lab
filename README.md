@@ -42,7 +42,3 @@ Thread scaling (i-k-j per thread, n = 1024):
 |---|---|---|---|---|---|---|
 | GFLOP/s | 33.3 | 66.6 | 112.9 | 120.3 | 147.4 | 158.2 |
 | Speedup vs 1 thread | 1.0× | 2.0× | 3.4× | 3.6× | 4.4× | 4.7× |
-
-## What I learned
-
-[TODO: one or two sentences per step, in your own words: why loop order matters, which tile size won and why, how threading scaled.]
